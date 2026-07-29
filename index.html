@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFO Accounting — Your Finance Team, Without the Overheads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0A1220;
+  --body:#4B5566;
+  --muted:#8A93A3;
+  --bg:#FFFFFF;
+  --bg-alt:#F6F7F9;
+  --border:#E6E9EF;
+  --navy:#0B1E3D;
+  --emerald:#12B76A;
+  --emerald-hover:#0E9A5A;
+  --emerald-pale:#E9FBF2;
+  --warning:#F59E0B;
+  --font-head:'Manrope', 'Geist Sans', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --shadow-card: 0 20px 40px rgba(10,18,32,0.06);
+  --shadow-hover: 0 24px 48px rgba(10,18,32,0.10);
+  --maxw: 1300px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  font-family:var(--font-body);
+  color:var(--body);
+  background:var(--bg);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+ul{list-style:none;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+@media(max-width:900px){.wrap{padding:0 15px;}}
+
+h1,h2,h3,h4{
+  font-family:var(--font-head);
+  color:var(--ink);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+}
+h1{font-size:60px;}
+h2{font-size:44px;}
+h3{font-size:28px;}
+.body-lg{font-size:19px;}
+.caption{font-size:13px;}
+@media(max-width:700px){
+  h1{font-size:40px;}
+  h2{font-size:32px;}
+  h3{font-size:22px;}
+  .body-lg{font-size:17px;}
+}
+
+section{padding:120px 0;}
+.section-alt{background:var(--bg-alt);}
+@media(max-width:700px){section{padding:64px 0;}}
+
+.eyebrow{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--emerald);
+  background:var(--emerald-pale);
+  padding:6px 16px;
+  border-radius:999px;
+  margin-bottom:20px;
+}
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head p{color:var(--body);font-size:19px;margin-top:16px;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;
+  padding:16px 32px;
+  font-weight:600;
+  font-size:15px;
+  min-height:48px;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--emerald);color:#fff;
+  box-shadow:0 8px 20px rgba(18,183,106,0.28);
+}
+.btn-primary:hover{background:var(--emerald-hover);transform:translateY(-2px);box-shadow:0 14px 28px rgba(18,183,106,0.36);}
+.btn-secondary{
+  border:1.5px solid var(--navy);color:var(--navy);background:transparent;
+}
+.btn-secondary:hover{transform:translateY(-2px);background:var(--navy);color:#fff;}
+.btn-white-outline{border:1.5px solid rgba(255,255,255,0.5);color:#fff;}
+.btn-white-outline:hover{background:#fff;color:var(--navy);transform:translateY(-2px);}
+.btn-sm{padding:12px 24px;font-size:14px;min-height:40px;}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:84px;
+}
+.logo{font-family:var(--font-head);font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-0.01em;}
+.logo span{color:var(--emerald);}
+nav.main-nav{display:flex;align-items:center;gap:40px;}
+nav.main-nav > ul{display:flex;gap:36px;align-items:center;}
+nav.main-nav > ul > li{position:relative;}
+nav.main-nav > ul > li > a{
+  font-size:15px;font-weight:500;color:var(--ink);
+  display:flex;align-items:center;gap:4px;
+  padding:8px 0;
+}
+nav.main-nav > ul > li > a:hover{color:var(--emerald-hover);}
+
+.mega-menu{
+  position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);
+  width:560px;background:#fff;border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow-hover);
+  padding:32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;
+  opacity:0;visibility:hidden;translate:0 8px;
+  transition:opacity .18s ease, translate .18s ease, visibility .18s;
+}
+li.has-mega:hover .mega-menu{opacity:1;visibility:visible;translate:0 0;}
+.mega-col h4{font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:16px;font-weight:700;}
+.mega-col a{display:block;font-size:15px;color:var(--ink);padding:8px 0;font-weight:500;}
+.mega-col a:hover{color:var(--emerald-hover);}
+
+.header-right{display:flex;align-items:center;gap:28px;}
+.phone-link{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink);}
+.phone-link:hover{color:var(--emerald-hover);}
+.hamburger{display:none;background:none;border:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px;}
+@media(max-width:1000px){
+  nav.main-nav{display:none;}
+  .header-right .phone-link{display:none;}
+  .header-right .btn-primary{display:none;}
+  .hamburger{display:flex;}
+}
+.mobile-drawer{
+  position:fixed;inset:0;background:#fff;z-index:200;
+  transform:translateX(100%);transition:transform .28s ease;
+  padding:24px;overflow-y:auto;
+}
+.mobile-drawer.open{transform:translateX(0);}
+.mobile-drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+.mobile-drawer-top button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px;}
+body.drawer-open{overflow:hidden;}
+.mobile-drawer ul{display:flex;flex-direction:column;}
+.mobile-drawer li{border-bottom:1px solid var(--border);}
+.mobile-drawer li>a, .mobile-drawer li>span{display:block;padding:18px 4px;font-size:18px;font-weight:600;color:var(--ink);}
+.mobile-sub{padding-left:16px;display:none;}
+.mobile-sub.open{display:block;}
+.mobile-sub a{font-size:15px;font-weight:500;padding:12px 4px;color:var(--body);}
+.mobile-drawer .btn{width:100%;margin-top:24px;}
+
+/* ============ HERO ============ */
+.hero{padding:160px 0 120px;position:relative;overflow:hidden;}
+.hero .wrap{display:grid;grid-template-columns:55fr 45fr;gap:64px;align-items:center;}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:48px;}.hero{padding:56px 0 64px;}}
+.hero h1{margin-bottom:24px;}
+.hero .body-lg{color:var(--body);max-width:520px;margin-bottom:36px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+.trust-row{display:flex;gap:12px;flex-wrap:wrap;}
+.stat-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg-alt);border:1px solid var(--border);
+  border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;color:var(--ink);
+}
+.stat-chip svg{width:16px;height:16px;color:var(--emerald);}
+
+.hero-visual{position:relative;}
+.hero-visual img{
+  border-radius:24px;width:100%;height:560px;object-fit:cover;
+  box-shadow:var(--shadow-hover);
+}
+@media(max-width:900px){.hero-visual img{height:360px;}}
+.float-card{
+  position:absolute;background:#fff;border-radius:16px;border:1px solid var(--border);
+  box-shadow:var(--shadow-hover);padding:16px 20px;
+  display:flex;align-items:center;gap:12px;
+}
+.float-card svg{width:20px;height:20px;color:var(--emerald);flex-shrink:0;}
+.float-card .fc-title{font-size:13px;color:var(--muted);}
+.float-card .fc-value{font-size:15px;font-weight:700;color:var(--ink);}
+.float-card.one{top:32px;left:-32px;}
+.float-card.two{bottom:32px;right:-24px;}
+@media(max-width:900px){
+  .float-card.one{left:8px;top:16px;}
+  .float-card.two{right:8px;bottom:16px;}
+}
+@media(max-width:520px){.float-card{padding:10px 14px;}.float-card .fc-value{font-size:13px;}.float-card .fc-title{font-size:11px;}}
+
+/* ============ TRUST STRIP ============ */
+.trust-strip{padding:64px 0;}
+.trust-strip p{text-align:center;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;margin-bottom:36px;}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:40px;overflow-x:auto;padding-bottom:4px;}
+.logo-badge{
+  display:flex;align-items:center;gap:10px;height:36px;flex-shrink:0;
+  filter:grayscale(1);opacity:0.6;
+}
+.logo-badge .mark{
+  width:32px;height:32px;border-radius:9px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-badge .mark svg{width:17px;height:17px;color:#fff;stroke-width:2;}
+.logo-badge span{
+  font-family:var(--font-head);font-weight:800;font-size:17px;color:var(--ink);
+  white-space:nowrap;letter-spacing:-0.01em;
+}
+
+/* ============ SERVICES GRID ============ */
+.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+@media(max-width:1000px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr;}}
+.card{
+  background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 24px;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.card:hover{border-color:var(--emerald);box-shadow:var(--shadow-hover);transform:translateY(-4px);}
+.card .icon-badge{
+  width:48px;height:48px;border-radius:14px;background:var(--emerald-pale);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.card .icon-badge svg{width:24px;height:24px;color:var(--emerald);stroke-width:1.5;}
+.card h4{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px;font-family:var(--font-head);}
+.card .learn{font-size:14px;font-weight:600;color:var(--emerald-hover);display:inline-flex;align-items:center;gap:4px;margin-top:12px;}
+
+/* ============ WHY SECTION ============ */
+.why-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:stretch;}
+@media(max-width:980px){.why-split{grid-template-columns:1fr;gap:32px;}}
+.why-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-card);}
+.why-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+@media(max-width:980px){.why-img{aspect-ratio:16/10;}}
+@media(max-width:480px){.why-img{aspect-ratio:4/3;border-radius:18px;}}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;}
+@media(max-width:520px){.checklist{grid-template-columns:1fr;}}
+.check-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;}
+.check-card svg{width:28px;height:28px;color:var(--emerald);margin-bottom:14px;stroke-width:1.5;}
+.check-card h4{font-size:16px;margin-bottom:6px;font-family:var(--font-head);color:var(--ink);}
+.check-card p{font-size:14px;color:var(--body);}
+
+/* ============ TIMELINE ============ */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+.timeline::before{
+  content:'';position:absolute;top:24px;left:12.5%;right:12.5%;height:1.5px;
+  background-image:linear-gradient(to right, var(--border) 60%, transparent 40%);
+  background-size:16px 1.5px;background-repeat:repeat-x;
+}
+@media(max-width:800px){.timeline{grid-template-columns:1fr;}.timeline::before{display:none;}}
+.tl-step{position:relative;padding-top:0;}
+.tl-num{
+  width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;
+  margin-bottom:24px;position:relative;z-index:2;font-size:15px;
+}
+.tl-step h4{font-size:17px;margin-bottom:8px;font-family:var(--font-head);color:var(--ink);}
+.tl-step p{font-size:14px;color:var(--body);}
+
+/* ============ PRICING ============ */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;}}
+.price-card{
+  background:#fff;border:1px solid var(--border);border-radius:24px;padding:36px 32px;
+  display:flex;flex-direction:column;
+}
+.price-card.popular{border:2px solid var(--emerald);box-shadow:var(--shadow-hover);position:relative;}
+.popular-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--emerald);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.04em;
+  padding:6px 16px;border-radius:999px;text-transform:uppercase;
+}
+.price-card h3{font-family:var(--font-head);margin-bottom:8px;}
+.price-value{font-size:36px;font-weight:800;color:var(--ink);font-family:var(--font-head);margin:16px 0 24px;}
+.price-value span{font-size:15px;color:var(--muted);font-weight:500;}
+.price-card ul{margin-bottom:28px;flex-grow:1;}
+.price-card li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--body);padding:8px 0;}
+.price-card li svg{width:18px;height:18px;color:var(--emerald);flex-shrink:0;margin-top:1px;}
+.pricing-below{text-align:center;margin-top:48px;}
+.pricing-below a{font-weight:600;color:var(--emerald-hover);}
+
+/* ============ INDUSTRIES ============ */
+.industries-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;}
+@media(max-width:900px){.industries-grid{grid-template-columns:repeat(2,1fr);}}
+.industry-tile{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:20px;
+  padding:28px 20px;text-align:center;transition:all .2s ease;
+}
+.industry-tile:hover{background:#fff;border-color:var(--emerald);box-shadow:var(--shadow-card);transform:translateY(-4px);}
+.industry-tile svg{width:28px;height:28px;color:var(--navy);margin:0 auto 16px;stroke-width:1.5;}
+.industry-tile h4{font-size:14px;font-family:var(--font-head);color:var(--ink);}
+
+/* ============ TESTIMONIALS ============ */
+.rating-badge{
+  display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:20px;
+  font-size:14px;font-weight:700;color:var(--ink);
+}
+.rating-badge svg{width:18px;height:18px;color:var(--warning);fill:var(--warning);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;}
+.testi-stars{display:flex;gap:2px;margin-bottom:16px;}
+.testi-stars svg{width:15px;height:15px;color:var(--warning);fill:var(--warning);}
+.testi-card p{font-size:15px;color:var(--body);margin-bottom:24px;}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.testi-person img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.testi-person .name{font-size:14px;font-weight:700;color:var(--ink);}
+.testi-person .role{font-size:13px;color:var(--muted);}
+
+/* ============ IMPACT BAND ============ */
+.impact-band{background:var(--navy);padding:96px 0;}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center;}
+@media(max-width:700px){.impact-grid{grid-template-columns:1fr 1fr;}}
+.impact-stat .num{font-family:var(--font-head);font-size:44px;font-weight:800;color:var(--emerald);margin-bottom:8px;}
+@media(max-width:700px){.impact-stat .num{font-size:32px;}}
+.impact-stat .label{color:rgba(255,255,255,0.75);font-size:14px;font-weight:500;}
+
+/* ============ RESOURCES ============ */
+.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:900px){.resources-grid{grid-template-columns:1fr;}}
+.res-card img{width:100%;border-radius:20px;height:220px;object-fit:cover;object-position:center 20%;margin-bottom:20px;}
+@media(max-width:700px){.res-card img{height:200px;}}
+.res-card h4{font-size:18px;margin-bottom:10px;font-family:var(--font-head);color:var(--ink);}
+.res-card .caption{color:var(--muted);}
+.resources-below{text-align:center;margin-top:48px;}
+.resources-below a{font-weight:600;color:var(--emerald-hover);}
+
+/* ============ FINAL CTA ============ */
+.final-cta-wrap{padding:0 0 120px;}
+@media(max-width:700px){.final-cta-wrap{padding:0 0 64px;}}
+.final-cta{
+  border-radius:32px;
+  background:linear-gradient(120deg, var(--navy) 0%, #0E2A52 55%, var(--emerald-hover) 130%);
+  padding:96px 40px;text-align:center;color:#fff;
+}
+.final-cta h2{color:#fff;margin-bottom:16px;}
+.final-cta p{color:rgba(255,255,255,0.8);font-size:18px;max-width:520px;margin:0 auto 40px;}
+.final-cta-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+@media(max-width:700px){.final-cta{padding:56px 24px;border-radius:24px;}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:96px 0 40px;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,0.12);}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+.footer-grid h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:20px;font-family:var(--font-head);}
+.footer-grid li{margin-bottom:12px;}
+.footer-grid a{font-size:14px;color:rgba(255,255,255,0.65);}
+.footer-grid a:hover{color:#fff;}
+.footer-logo{font-family:var(--font-head);font-weight:800;font-size:20px;color:#fff;margin-bottom:16px;}
+.footer-logo span{color:var(--emerald);}
+.footer-blurb{font-size:14px;line-height:1.6;margin-bottom:20px;max-width:260px;}
+.social-row{display:flex;gap:12px;}
+.social-row a{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.social-row svg{width:16px;height:16px;}
+@media(max-width:700px){.social-row a{width:44px;height:44px;}}
+.footer-bottom{padding-top:32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;}
+@media(max-width:600px){.footer-bottom{flex-direction:column;}}
+
+.reveal{opacity:0;translate:0 24px;transition:opacity .6s ease, translate .6s ease;}
+.reveal.in{opacity:1;translate:0 0;}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;translate:0 0;transition:none;}
+  html{scroll-behavior:auto;}
+}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap header-inner">
+    <a href="index.html" class="logo">CFO <span>Accounting</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-mega">
+          <a href="services.html">Services <i data-lucide="chevron-down" style="width:14px;height:14px"></i></a>
+          <div class="mega-menu">
+            <div class="mega-col">
+              <h4>Compliance &amp; Tax</h4>
+              <a href="bookkeeping.html">Bookkeeping</a>
+              <a href="vat-returns.html">VAT Returns</a>
+              <a href="self-assessment.html">Self-Assessment</a>
+              <a href="company-accounts-corporation-tax.html">Company Accounts</a>
+              <a href="cis-returns.html">CIS Returns</a>
+            </div>
+            <div class="mega-col">
+              <h4>Advisory &amp; Outsourced Finance</h4>
+              <a href="payroll.html">Payroll</a>
+              <a href="virtual-cfo.html">Virtual CFO</a>
+              <a href="management-accounts.html">Management Accounts</a>
+              <a href="capital-gains-property-tax.html">Capital Gains</a>
+              <a href="company-formation.html">Company Formation</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+      
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="tel:+442071234567" class="phone-link"><i data-lucide="phone" style="width:16px;height:16px"></i> 020 7123 4567</a>
+      <a href="contact-us.html" class="btn btn-primary btn-sm">Get a Free Consultation</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu"><i data-lucide="menu" style="width:26px;height:26px"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-top">
+    <a href="index.html" class="logo">CFO <span>Accounting</span></a>
+    <button id="closeDrawerBtn" aria-label="Close menu"><i data-lucide="x" style="width:26px;height:26px"></i></button>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span id="mobileServicesToggle" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">Services <i data-lucide="chevron-down" style="width:18px;height:18px"></i></span>
+      <div class="mobile-sub" id="mobileServicesSub">
+        <a href="bookkeeping.html">Bookkeeping</a><a href="vat-returns.html">VAT Returns</a><a href="self-assessment.html">Self-Assessment</a><a href="company-accounts-corporation-tax.html">Company Accounts</a><a href="cis-returns.html">CIS Returns</a><a href="payroll.html">Payroll</a><a href="virtual-cfo.html">Virtual CFO</a><a href="management-accounts.html">Management Accounts</a><a href="capital-gains-property-tax.html">Capital Gains</a><a href="company-formation.html">Company Formation</a>
+      </div>
+    </li>
+    <li><a href="about-us.html">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact-us.html">Contact Us</a></li>
+  
+  </ul>
+  <a href="tel:+442071234567" class="phone-link" style="margin-top:20px;"><i data-lucide="phone" style="width:16px;height:16px"></i> 020 7123 4567</a>
+  <a href="contact-us.html" class="btn btn-primary">Get a Free Consultation</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Outsourced Accounting for UK Businesses</span>
+      <h1>Your Finance Team, Without the Overheads</h1>
+      <p class="body-lg">Bookkeeping, tax, payroll and CFO-level insight — handled by UK-qualified accountants, for a fraction of an in-house hire.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn btn-secondary">See Our Services</a>
+      </div>
+      <div class="trust-row">
+        <div class="stat-chip"><i data-lucide="calendar-clock"></i> 15+ Years</div>
+        <div class="stat-chip"><i data-lucide="users"></i> 500+ UK Clients</div>
+        <div class="stat-chip"><i data-lucide="star"></i> 4.9★ Google Rating</div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="UK small business accountant reviewing finances with a client">
+      <div class="float-card one">
+        <i data-lucide="check-circle-2"></i>
+        <div><div class="fc-title">VAT Return</div><div class="fc-value">Submitted ✓</div></div>
+      </div>
+      <div class="float-card two">
+        <i data-lucide="trending-up"></i>
+        <div><div class="fc-title">This Month</div><div class="fc-value">£2,140 Saved</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST STRIP ===================== -->
+<section class="trust-strip">
+  <div class="wrap">
+    <p>Trusted by growing businesses across the UK</p>
+    <div class="logo-row">
+      <div class="logo-badge"><span class="mark"><i data-lucide="store"></i></span><span>Northgate Retail</span></div>
+      <div class="logo-badge"><span class="mark"><i data-lucide="anchor"></i></span><span>Harbour &amp; Vale</span></div>
+      <div class="logo-badge"><span class="mark"><i data-lucide="hard-hat"></i></span><span>Kestrel Builds</span></div>
+      <div class="logo-badge"><span class="mark"><i data-lucide="key-round"></i></span><span>Linden Property Co.</span></div>
+      <div class="logo-badge"><span class="mark"><i data-lucide="palette"></i></span><span>Fenwick Studio</span></div>
+      <div class="logo-badge"><span class="mark"><i data-lucide="monitor"></i></span><span>Orin Digital</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHAT WE DO ===================== -->
+<section class="section-alt" id="services">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Everything your finance function needs, in one place</h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="card"><div class="icon-badge"><i data-lucide="book-open"></i></div><h4>Bookkeeping</h4><p class="caption">Accurate, up-to-date records, every month.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="receipt"></i></div><h4>VAT Returns</h4><p class="caption">Filed on time, every quarter, guaranteed.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="banknote"></i></div><h4>Payroll</h4><p class="caption">Payslips, pensions and PAYE, handled.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="file-text"></i></div><h4>Self-Assessment</h4><p class="caption">Personal tax returns, done properly.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="building-2"></i></div><h4>Company Accounts</h4><p class="caption">Statutory accounts filed with Companies House.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="hard-hat"></i></div><h4>CIS Returns</h4><p class="caption">Construction industry scheme, simplified.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="line-chart"></i></div><h4>Capital Gains</h4><p class="caption">Property and asset disposals calculated correctly.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="briefcase"></i></div><h4>Company Formation</h4><p class="caption">Incorporate and get set up, correctly, day one.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="target"></i></div><h4>Virtual CFO</h4><p class="caption">Strategic financial insight without the salary.</p><span class="learn">Learn more →</span></div>
+      <div class="card"><div class="icon-badge"><i data-lucide="bar-chart-3"></i></div><h4>Management Accounts</h4><p class="caption">Monthly clarity on where your business stands.</p><span class="learn">Learn more →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY US ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="why-split">
+      <div class="why-img reveal">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Accounting team working together in a modern UK office">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Why CFO Accounting</span>
+        <h2>Built for UK businesses who want more than compliance</h2>
+        <div class="checklist">
+          <div class="check-card"><i data-lucide="user-check"></i><h4>Dedicated Accountant</h4><p>One point of contact who actually knows your business.</p></div>
+          <div class="check-card"><i data-lucide="badge-pound-sterling"></i><h4>Fixed Transparent Pricing</h4><p>No surprise invoices — you know the cost upfront.</p></div>
+          <div class="check-card"><i data-lucide="cloud"></i><h4>Cloud-Based &amp; Real-Time</h4><p>Live numbers via Xero and QuickBooks, anytime.</p></div>
+          <div class="check-card"><i data-lucide="shield-check"></i><h4>UK-Qualified &amp; HMRC-Compliant</h4><p>Chartered accountants who know UK regulation inside out.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW SWITCHING WORKS ===================== -->
+<section class="section-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Getting Started</span>
+      <h2>Switching accountants, without the stress</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-step"><div class="tl-num">01</div><h4>Free Consultation</h4><p>We learn about your business and where you need support.</p></div>
+      <div class="tl-step"><div class="tl-num">02</div><h4>We Review Your Books</h4><p>A clear picture of where things stand today, no surprises.</p></div>
+      <div class="tl-step"><div class="tl-num">03</div><h4>Seamless Handover</h4><p>We contact your old accountant and manage the transition.</p></div>
+      <div class="tl-step"><div class="tl-num">04</div><h4>We Take It From Here</h4><p>Your dedicated accountant takes over — you get back to running the business.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, fixed pricing — no surprises</h2>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <p class="caption">For sole traders &amp; new businesses</p>
+        <div class="price-value">£79<span>/mo</span></div>
+        <ul>
+          <li><i data-lucide="check"></i> Monthly bookkeeping</li>
+          <li><i data-lucide="check"></i> Annual self-assessment</li>
+          <li><i data-lucide="check"></i> Xero or QuickBooks setup</li>
+          <li><i data-lucide="check"></i> Email &amp; phone support</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary">Get Started</a>
+      </div>
+      <div class="price-card popular">
+        <span class="popular-badge">Most Popular</span>
+        <h3>Growth</h3>
+        <p class="caption">For limited companies &amp; small teams</p>
+        <div class="price-value">£179<span>/mo</span></div>
+        <ul>
+          <li><i data-lucide="check"></i> Everything in Starter</li>
+          <li><i data-lucide="check"></i> VAT returns</li>
+          <li><i data-lucide="check"></i> Payroll for up to 5 staff</li>
+          <li><i data-lucide="check"></i> Quarterly management accounts</li>
+          <li><i data-lucide="check"></i> Dedicated accountant</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </div>
+      <div class="price-card">
+        <h3>Scale</h3>
+        <p class="caption">For established, growing companies</p>
+        <div class="price-value">£349<span>/mo</span></div>
+        <ul>
+          <li><i data-lucide="check"></i> Everything in Growth</li>
+          <li><i data-lucide="check"></i> Virtual CFO support</li>
+          <li><i data-lucide="check"></i> Monthly management accounts</li>
+          <li><i data-lucide="check"></i> Payroll for up to 20 staff</li>
+          <li><i data-lucide="check"></i> Quarterly strategy review</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary">Get Started</a>
+      </div>
+    </div>
+    <div class="pricing-below reveal"><a href="contact-us.html">Get a Custom Quote →</a></div>
+  </div>
+</section>
+
+<!-- ===================== INDUSTRIES ===================== -->
+<section class="section-alt" id="industries">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Who We Work With</span>
+      <h2>Specialist support for your industry</h2>
+    </div>
+    <div class="industries-grid reveal">
+      <div class="industry-tile"><i data-lucide="rocket"></i><h4>Startups</h4></div>
+      <div class="industry-tile"><i data-lucide="laptop"></i><h4>Contractors &amp; Freelancers</h4></div>
+      <div class="industry-tile"><i data-lucide="key-round"></i><h4>Landlords</h4></div>
+      <div class="industry-tile"><i data-lucide="shopping-cart"></i><h4>E-commerce</h4></div>
+      <div class="industry-tile"><i data-lucide="hammer"></i><h4>Construction (CIS)</h4></div>
+      <div class="industry-tile"><i data-lucide="building"></i><h4>Small Limited Companies</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="rating-badge reveal"><i data-lucide="star"></i> 4.9★ Google Reviews</div>
+    <div class="section-head center reveal">
+      <h2>What our clients say</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"Switching to CFO Accounting was the best decision we made this year. Our dedicated accountant actually picks up the phone."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><div class="name">James Whitfield</div><div class="role">Director, Whitfield Joinery</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"Finally, an accountant who explains things in plain English. The monthly management accounts changed how we run the business."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1573165231977-3f0e27806045?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><div class="name">Priya Anand</div><div class="role">Founder, Anand &amp; Co Retail</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"The handover from our old accountant was completely painless. Fixed pricing means no more surprise invoices."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><div class="name">Marcus Reed</div><div class="role">Landlord &amp; Property Investor</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IMPACT BAND ===================== -->
+<div class="impact-band">
+  <div class="wrap">
+    <div class="impact-grid reveal">
+      <div class="impact-stat"><div class="num">15+</div><div class="label">Years Experience</div></div>
+      <div class="impact-stat"><div class="num">500+</div><div class="label">Businesses Served</div></div>
+      <div class="impact-stat"><div class="num">£2M+</div><div class="label">Saved in Tax &amp; Penalties</div></div>
+      <div class="impact-stat"><div class="num">98%</div><div class="label">Client Retention</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RESOURCES ===================== -->
+<section id="resources">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Guides &amp; Insights</span>
+      <h2>Stay ahead of UK tax deadlines</h2>
+    </div>
+    <div class="resources-grid reveal">
+      <div class="res-card">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Person reviewing tax paperwork">
+        <h4>Self-Assessment Deadline: What You Need to Know</h4>
+        <p class="caption">6 min read</p>
+      </div>
+      <div class="res-card">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80" alt="Laptop with financial spreadsheets on desk">
+        <h4>Switching Accountants: A Step-by-Step Guide</h4>
+        <p class="caption">5 min read</p>
+      </div>
+      <div class="res-card">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Financial dashboard on a laptop screen">
+        <h4>VAT Thresholds 2026: Are You Ready?</h4>
+        <p class="caption">4 min read</p>
+      </div>
+    </div>
+    <div class="resources-below reveal"><a href="contact-us.html">Ask Us a Question →</a></div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<div class="final-cta-wrap">
+  <div class="wrap">
+    <div class="final-cta reveal" id="contact">
+      <h2>Ready to hand off your books?</h2>
+      <p>Book a free, no-obligation consultation with our team.</p>
+      <div class="final-cta-ctas">
+        <a href="contact-us.html" class="btn btn-primary">Book Your Free Consultation</a>
+        <a href="tel:+442071234567" class="btn btn-white-outline">Call Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">CFO <span>Accounting</span></div>
+        <p class="footer-blurb">UK-qualified accountants providing bookkeeping, tax, payroll and CFO-level insight for growing businesses.</p>
+        <!-- TODO: replace # with real social media URLs -->
+
+        <div class="social-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h3V6h-3c-1.66 0-3 1.34-3 3v2H9v3h2v6h3v-6h3l1-3h-4v-2c0-.55.45-1 1-1z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="17"/><circle cx="7.5" cy="7" r="0.6" fill="currentColor" stroke="none"/><path d="M11.5 17v-4.2c0-1.5.9-2.3 2.1-2.3s1.9.8 1.9 2.3V17"/><line x1="11.5" y1="10.5" x2="11.5" y2="17"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="bookkeeping.html">Bookkeeping</a></li>
+          <li><a href="vat-returns.html">VAT Returns</a></li>
+          <li><a href="payroll.html">Payroll</a></li>
+          <li><a href="self-assessment.html">Self-Assessment</a></li>
+          <li><a href="company-accounts-corporation-tax.html">Company Accounts</a></li>
+          <li><a href="cis-returns.html">CIS Returns</a></li>
+          <li><a href="capital-gains-property-tax.html">Capital Gains</a></li>
+          <li><a href="company-formation.html">Company Formation</a></li>
+          <li><a href="virtual-cfo.html">Virtual CFO</a></li>
+          <li><a href="management-accounts.html">Management Accounts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy</a></li>
+          <li><a href="terms-conditions.html">Terms</a></li>
+          <li><a href="cookie-policy.html">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CFO Accounting. All rights reserved.</span>
+      <span>Company No. 14829371 · ICO Registered · AML Supervised</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+lucide.createIcons();
+
+// Mobile drawer
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+hamburgerBtn.addEventListener('click', ()=> {
+  mobileDrawer.classList.add('open');
+  document.body.classList.add('drawer-open');
+});
+closeDrawerBtn.addEventListener('click', ()=> {
+  mobileDrawer.classList.remove('open');
+  document.body.classList.remove('drawer-open');
+});
+mobileDrawer.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> {
+  mobileDrawer.classList.remove('open');
+  document.body.classList.remove('drawer-open');
+}));
+
+// Mobile services accordion
+const mobileServicesToggle = document.getElementById('mobileServicesToggle');
+const mobileServicesSub = document.getElementById('mobileServicesSub');
+mobileServicesToggle.addEventListener('click', ()=> mobileServicesSub.classList.toggle('open'));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=> io.observe(el));
+</script>
+</body>
+</html>
